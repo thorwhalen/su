@@ -30,8 +30,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -39,10 +39,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/epythet.css?v=e3d58d10" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=0c446633"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -378,8 +378,8 @@
   <section id="module-su.casting">
 <span id="su-casting"></span><h1>su.casting<a class="headerlink" href="#module-su.casting" title="Link to this heading">#</a></h1>
 <p>Flexible input/output casting for audio (and text).</p>
-<p>Postel’s principle applied to audio: *be liberal in what you accept, strict in
-what the base functions require.* This module provides a small
+<p>Postel’s principle applied to audio: <em>be liberal in what you accept, strict in
+what the base functions require.</em> This module provides a small
 <code class="xref py py-mod docutils literal notranslate"><span class="pre">i2.castgraph</span></code>-based transformation layer that normalises the many
 <em>representations</em> an audio resource can take — file paths, encoded bytes,
 file-like objects, numpy waveforms, plain sample lists, or a
@@ -537,7 +537,8 @@ the <code class="docutils literal notranslate"><span class="pre">output</span></
 <dd class="field-odd"><p><strong>text_src</strong> – <p>One of:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">str</span></code>: direct text, or a file path if it looks like an absolute
-path (starts with the OS path separator or a Windows drive prefix).</p></li>
+path (starts with the OS path separator, or with a Windows drive
+letter, a colon and a slash or backslash).</p></li>
 <li><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>: path to a UTF-8 text file.</p></li>
 <li><p>file-like: an object with <code class="docutils literal notranslate"><span class="pre">.read()</span></code> (text or binary).</p></li>
 <li><p>iterable of <code class="docutils literal notranslate"><span class="pre">str</span></code>/<code class="docutils literal notranslate"><span class="pre">bytes</span></code> chunks.</p></li>
@@ -565,6 +566,8 @@ path (starts with the OS path separator or a Windows drive prefix).</p></li>
 <span class="go">'streamed text'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">to_text</span><span class="p">(</span><span class="nb">iter</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">]))</span>
 <span class="go">'abc'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">to_text</span><span class="p">(</span><span class="s2">"A: yes"</span><span class="p">)</span>
+<span class="go">'A: yes'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -722,8 +725,8 @@ integer dtypes keep the raw PCM values.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -735,7 +738,7 @@ integer dtypes keep the raw PCM values.</p></li>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

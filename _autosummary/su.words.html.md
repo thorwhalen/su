@@ -12,8 +12,8 @@ working default:
    it, for speech without music.
 3. **detect_speech** — where someone speaks: Silero VAD at threshold 0.3, with tight
    region edges ([`silero_speech_regions()`](#su.words.silero_speech_regions)).
-4. **recognise** — faster-whisper `large-v3` (int8) with word timestamps, \*\*no
-   initial prompt\*\* (Whisper copies a prompt into silent stretches) and
+4. **recognise** — faster-whisper `large-v3` (int8) with word timestamps, **no
+   initial prompt** (Whisper copies a prompt into silent stretches) and
    `condition_on_previous_text=False` ([`whisper_recogniser()`](#su.words.whisper_recogniser)).
 5. **drop** — segments that are Whisper’s known hallucinations (“Subtitles by
    Amara”, long runs of one character) are set apart ([`is_hallucination()`](#su.words.is_hallucination)).
@@ -172,7 +172,7 @@ Speech regions (or parts of them) that no kept word covers.
 
 Every word, in order.
 
-### su.words.demucs_separator(, model='htdemucs', stem='vocals', device=None)
+### su.words.demucs_separator(`*`, model='htdemucs', stem='vocals', device=None)
 
 A separator keeping one Demucs stem (default: `htdemucs`’s vocals).
 
@@ -205,7 +205,7 @@ False
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### su.words.mms_aligner(, device=None, pad=0.2, max_shift=1.0)
+### su.words.mms_aligner(`*`, device=None, pad=0.2, max_shift=1.0)
 
 An aligner using torchaudio’s `MMS_FA` (multilingual, romanised a–z).
 
@@ -225,7 +225,7 @@ is logged. The model is loaded on first use.
 * **Return type:**
   `ndarray`
 
-### su.words.silero_speech_regions(, threshold=0.3, min_silence_ms=200, speech_pad_ms=30)
+### su.words.silero_speech_regions(`*`, threshold=0.3, min_silence_ms=200, speech_pad_ms=30)
 
 Speech regions, in seconds, from Silero VAD (as bundled with faster-whisper).
 
@@ -267,7 +267,7 @@ Transcribe `audio` into words with times.
 * **Return type:**
   [`WordTranscript`](#su.words.WordTranscript)
 
-### su.words.uncovered(regions, words, , min_len)
+### su.words.uncovered(regions, words, `*`, min_len)
 
 The parts of `regions` no word covers, at least `min_len` long.
 
@@ -280,7 +280,7 @@ The parts of `regions` no word covers, at least `min_len` long.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)], [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### su.words.whisper_recogniser(, model='large-v3', compute_type='int8', vad_threshold=0.3, language=None, device='auto')
+### su.words.whisper_recogniser(`*`, model='large-v3', compute_type='int8', vad_threshold=0.3, language=None, device='auto')
 
 A faster-whisper recogniser with word timestamps, gated by Silero VAD.
 

@@ -229,7 +229,7 @@ Speech regions (or parts of them) that no kept word covers.
 
 Every word, in order.
 
-### su.embed_image(audio, image, , output=None, output_format=None, overwrite=False, output_dir=None, description='Cover')
+### su.embed_image(audio, image, `*`, output=None, output_format=None, overwrite=False, output_dir=None, description='Cover')
 
 Create an audio file with an embedded cover image.
 
@@ -274,7 +274,7 @@ PosixPath('/Users/you/Downloads/audio_with_image.flac')
 PosixPath('song.flac')
 ```
 
-### su.export_audio(src, output=None, , format=None, sample_rate=None, bitrate=None, tags=None, \*\*export_kwargs)
+### su.export_audio(src, output=None, `*`, format=None, sample_rate=None, bitrate=None, tags=None, \*\*export_kwargs)
 
 Egress: encode `src` to a chosen format, returning bytes or a path.
 
@@ -303,7 +303,7 @@ where it does not, omit `output` to get raw bytes you can pipe.
 b'RIFF'
 ```
 
-### su.recognize(timeout=5, , engine='google')
+### su.recognize(timeout=5, `*`, engine='google')
 
 Quick speech recognition from the microphone (needs the `speech` extra).
 
@@ -319,7 +319,7 @@ Quick speech recognition from the microphone (needs the `speech` extra).
 >>> text = recognize()
 ```
 
-### su.speak(text_src, , rate=200, volume=0.9, egress=None, send_to_speakers=True, output_format=None)
+### su.speak(text_src, `*`, rate=200, volume=0.9, egress=None, send_to_speakers=True, output_format=None)
 
 Quick text-to-speech with flexible input and output options.
 
@@ -351,7 +351,7 @@ Quick text-to-speech with flexible input and output options.
 >>> audio = speak("Test", egress=lambda b: b, send_to_speakers=False)
 ```
 
-### su.to_audio_segment(src, , sample_rate=None, sample_width=None, channels=None)
+### su.to_audio_segment(src, `*`, sample_rate=None, sample_width=None, channels=None)
 
 Cast any supported audio representation to a `pydub.AudioSegment`.
 
@@ -390,7 +390,8 @@ Resolve a flexible text source to a plain `str`.
 
   One of:
   - `str`: direct text, or a file path if it looks like an absolute
-    path (starts with the OS path separator or a Windows drive prefix).
+    path (starts with the OS path separator, or with a Windows drive
+    letter, a colon and a slash or backslash).
   - [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path): path to a UTF-8 text file.
   - file-like: an object with `.read()` (text or binary).
   - iterable of `str`/`bytes` chunks.
@@ -412,6 +413,8 @@ Resolve a flexible text source to a plain `str`.
 'streamed text'
 >>> to_text(iter(["a", "b", "c"]))
 'abc'
+>>> to_text("A: yes")
+'A: yes'
 ```
 
 ### su.to_wav_bytes(src, \*\*kwargs)
@@ -449,7 +452,7 @@ b'RIFF'
 * **Return type:**
   [`BytesIO`](https://docs.python.org/3/library/io.html#io.BytesIO)
 
-### su.to_waveform(src, , sample_rate=None, mono=True, dtype='float32')
+### su.to_waveform(src, `*`, sample_rate=None, mono=True, dtype='float32')
 
 Cast `src` to a `(samples, sample_rate)` pair for DSP/ML.
 
@@ -476,7 +479,7 @@ Cast `src` to a `(samples, sample_rate)` pair for DSP/ML.
 ((1000,), 16000, dtype('float32'))
 ```
 
-### su.transcribe(audio_src, , engine='google', debug=False)
+### su.transcribe(audio_src, `*`, engine='google', debug=False)
 
 Quick transcription of audio from any supported source.
 
@@ -485,7 +488,8 @@ Non-WAV inputs are transcoded to WAV via [`su.casting.to_wav_source()`](su.casti
 
 * **Parameters:**
   * **audio_src** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes) | [`BinaryIO`](https://docs.python.org/3/library/typing.html#typing.BinaryIO) | [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)] | [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]) – Any source accepted by [`su.casting.to_audio_segment()`](su.casting.html.md#su.casting.to_audio_segment),
-    or a `{'type': 'microphone', 'timeout': N}` dict for live capture.
+    an iterator of `bytes` chunks, or a
+    `{'type': 'microphone', 'timeout': N}` dict for live capture.
   * **engine** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Recognition engine (‘google’, ‘sphinx’, ‘wit’, ‘azure’, ‘houndify’).
   * **debug** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Print debug information and re-raise unexpected errors if True.
 * **Return type:**

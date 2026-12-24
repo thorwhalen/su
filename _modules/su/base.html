@@ -27,8 +27,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -36,10 +36,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/epythet.css?v=e3d58d10" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=0c446633"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -724,6 +724,14 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">su.casting</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_wav_source</span><span class="p">,</span> <span class="n">to_waveform</span><span class="p">,</span> <span class="n">to_text</span><span class="p">,</span> <span class="n">export_audio</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_recognize_audio</span><span class="p">(</span><span class="n">recognizer</span><span class="p">,</span> <span class="n">audio</span><span class="p">,</span> <span class="n">engine</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run recorded audio through the ``engine`` of the recognizer."""</span>
+    <span class="k">if</span> <span class="n">engine</span> <span class="o">==</span> <span class="s2">"sphinx"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_sphinx</span><span class="p">(</span><span class="n">audio</span><span class="p">)</span>
+    <span class="c1"># Extend here for other engines as needed.</span>
+    <span class="k">return</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_google</span><span class="p">(</span><span class="n">audio</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="SpeechRecognizer">
 <a class="viewcode-back" href="../../_autosummary/su.base.html#su.SpeechRecognizer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SpeechRecognizer</span><span class="p">:</span>
@@ -753,12 +761,7 @@ window.runMermaid = runMermaid;</script>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_recognize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">audio</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Run recognized-audio through the configured engine."""</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span> <span class="o">==</span> <span class="s2">"google"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_google</span><span class="p">(</span><span class="n">audio</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span> <span class="o">==</span> <span class="s2">"sphinx"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_sphinx</span><span class="p">(</span><span class="n">audio</span><span class="p">)</span>
-        <span class="c1"># Extend here for other engines as needed.</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_google</span><span class="p">(</span><span class="n">audio</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_recognize_audio</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">recognizer</span><span class="p">,</span> <span class="n">audio</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="p">)</span>
 
 <div class="viewcode-block" id="SpeechRecognizer.listen_and_recognize">
 <a class="viewcode-back" href="../../_autosummary/su.base.html#su.SpeechRecognizer.listen_and_recognize">[docs]</a>
@@ -1121,7 +1124,8 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    Args:</span>
 <span class="sd">        audio_src: Any source accepted by :func:`su.casting.to_audio_segment`,</span>
-<span class="sd">            or a ``{'type': 'microphone', 'timeout': N}`` dict for live capture.</span>
+<span class="sd">            an iterator of ``bytes`` chunks, or a</span>
+<span class="sd">            ``{'type': 'microphone', 'timeout': N}`` dict for live capture.</span>
 <span class="sd">        engine: Recognition engine ('google', 'sphinx', 'wit', 'azure', 'houndify').</span>
 <span class="sd">        debug: Print debug information and re-raise unexpected errors if True.</span>
 
@@ -1142,16 +1146,13 @@ window.runMermaid = runMermaid;</script>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Transcribing with engine=</span><span class="si">{</span><span class="n">engine</span><span class="si">}</span><span class="s2">, source type=</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">audio_src</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">audio_src</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">audio_src</span><span class="p">,</span> <span class="s2">"read"</span><span class="p">):</span>
+            <span class="n">audio_src</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">audio_src</span><span class="p">)</span>  <span class="c1"># chunks of the bytes of a file</span>
         <span class="n">wav_source</span> <span class="o">=</span> <span class="n">to_wav_source</span><span class="p">(</span><span class="n">audio_src</span><span class="p">)</span>  <span class="c1"># strict: WAV file-like</span>
         <span class="n">recognizer</span> <span class="o">=</span> <span class="n">sr</span><span class="o">.</span><span class="n">Recognizer</span><span class="p">()</span>
         <span class="k">with</span> <span class="n">sr</span><span class="o">.</span><span class="n">AudioFile</span><span class="p">(</span><span class="n">wav_source</span><span class="p">)</span> <span class="k">as</span> <span class="n">source</span><span class="p">:</span>
             <span class="n">audio</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">record</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">engine</span> <span class="o">==</span> <span class="s2">"google"</span><span class="p">:</span>
-            <span class="n">result</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_google</span><span class="p">(</span><span class="n">audio</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">engine</span> <span class="o">==</span> <span class="s2">"sphinx"</span><span class="p">:</span>
-            <span class="n">result</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_sphinx</span><span class="p">(</span><span class="n">audio</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">result</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_google</span><span class="p">(</span><span class="n">audio</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">_recognize_audio</span><span class="p">(</span><span class="n">recognizer</span><span class="p">,</span> <span class="n">audio</span><span class="p">,</span> <span class="n">engine</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Recognition result: </span><span class="si">{</span><span class="n">result</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">result</span>
@@ -1214,8 +1215,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1227,7 +1228,7 @@ window.runMermaid = runMermaid;</script>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

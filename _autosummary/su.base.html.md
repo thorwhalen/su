@@ -181,7 +181,7 @@ Convert text to speech.
 >>> tts.speak("Hello, world!")
 ```
 
-### su.base.recognize(timeout=5, , engine='google')
+### su.base.recognize(timeout=5, `*`, engine='google')
 
 Quick speech recognition from the microphone (needs the `speech` extra).
 
@@ -197,7 +197,7 @@ Quick speech recognition from the microphone (needs the `speech` extra).
 >>> text = recognize()
 ```
 
-### su.base.speak(text_src, , rate=200, volume=0.9, egress=None, send_to_speakers=True, output_format=None)
+### su.base.speak(text_src, `*`, rate=200, volume=0.9, egress=None, send_to_speakers=True, output_format=None)
 
 Quick text-to-speech with flexible input and output options.
 
@@ -229,7 +229,7 @@ Quick text-to-speech with flexible input and output options.
 >>> audio = speak("Test", egress=lambda b: b, send_to_speakers=False)
 ```
 
-### su.base.transcribe(audio_src, , engine='google', debug=False)
+### su.base.transcribe(audio_src, `*`, engine='google', debug=False)
 
 Quick transcription of audio from any supported source.
 
@@ -238,7 +238,8 @@ Non-WAV inputs are transcoded to WAV via [`su.casting.to_wav_source()`](su.casti
 
 * **Parameters:**
   * **audio_src** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes) | [`BinaryIO`](https://docs.python.org/3/library/typing.html#typing.BinaryIO) | [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)] | [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]) – Any source accepted by [`su.casting.to_audio_segment()`](su.casting.html.md#su.casting.to_audio_segment),
-    or a `{'type': 'microphone', 'timeout': N}` dict for live capture.
+    an iterator of `bytes` chunks, or a
+    `{'type': 'microphone', 'timeout': N}` dict for live capture.
   * **engine** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Recognition engine (‘google’, ‘sphinx’, ‘wit’, ‘azure’, ‘houndify’).
   * **debug** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Print debug information and re-raise unexpected errors if True.
 * **Return type:**

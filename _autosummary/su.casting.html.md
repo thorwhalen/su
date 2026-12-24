@@ -2,8 +2,8 @@
 
 Flexible input/output casting for audio (and text).
 
-Postel’s principle applied to audio: \*be liberal in what you accept, strict in
-what the base functions require.\* This module provides a small
+Postel’s principle applied to audio: *be liberal in what you accept, strict in
+what the base functions require.* This module provides a small
 `i2.castgraph`-based transformation layer that normalises the many
 *representations* an audio resource can take — file paths, encoded bytes,
 file-like objects, numpy waveforms, plain sample lists, or a
@@ -70,7 +70,7 @@ b'RIFF'
 | [`export_audio`](#su.casting.export_audio)(src[, output, format, ...])         | Egress: encode `src` to a chosen format, returning bytes or a path.                                                        |
 | [`to_text`](#su.casting.to_text)(text_src)                                | Resolve a flexible text source to a plain `str`.                                                                           |
 
-### su.casting.export_audio(src, output=None, , format=None, sample_rate=None, bitrate=None, tags=None, \*\*export_kwargs)
+### su.casting.export_audio(src, output=None, `*`, format=None, sample_rate=None, bitrate=None, tags=None, \*\*export_kwargs)
 
 Egress: encode `src` to a chosen format, returning bytes or a path.
 
@@ -99,7 +99,7 @@ where it does not, omit `output` to get raw bytes you can pipe.
 b'RIFF'
 ```
 
-### su.casting.to_audio_segment(src, , sample_rate=None, sample_width=None, channels=None)
+### su.casting.to_audio_segment(src, `*`, sample_rate=None, sample_width=None, channels=None)
 
 Cast any supported audio representation to a `pydub.AudioSegment`.
 
@@ -138,7 +138,8 @@ Resolve a flexible text source to a plain `str`.
 
   One of:
   - `str`: direct text, or a file path if it looks like an absolute
-    path (starts with the OS path separator or a Windows drive prefix).
+    path (starts with the OS path separator, or with a Windows drive
+    letter, a colon and a slash or backslash).
   - [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path): path to a UTF-8 text file.
   - file-like: an object with `.read()` (text or binary).
   - iterable of `str`/`bytes` chunks.
@@ -160,6 +161,8 @@ Resolve a flexible text source to a plain `str`.
 'streamed text'
 >>> to_text(iter(["a", "b", "c"]))
 'abc'
+>>> to_text("A: yes")
+'A: yes'
 ```
 
 ### su.casting.to_wav_bytes(src, \*\*kwargs)
@@ -197,7 +200,7 @@ b'RIFF'
 * **Return type:**
   [`BytesIO`](https://docs.python.org/3/library/io.html#io.BytesIO)
 
-### su.casting.to_waveform(src, , sample_rate=None, mono=True, dtype='float32')
+### su.casting.to_waveform(src, `*`, sample_rate=None, mono=True, dtype='float32')
 
 Cast `src` to a `(samples, sample_rate)` pair for DSP/ML.
 

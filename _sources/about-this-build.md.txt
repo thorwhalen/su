@@ -5,17 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-22 21:30 UTC** from commit <a href="https://github.com/thorwhalen/su/commit/48ed58db96d76a58e39f88500bcb39fc439cc6b2"><code>48ed58d</code></a> on branch <code>main</code>, for **su 0.0.11** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 05:33 UTC** from commit <a href="https://github.com/thorwhalen/su/commit/4dbf9ad9dee908aceb0fc7e3db741acdf611c43f"><code>4dbf9ad</code></a> on branch <code>main</code>, for **su 0.0.11** (from <code>pyproject.toml</code>).
 
-:::{note}
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+:::{warning}
+The documentation and the package may be misaligned:
+
+- The documented version (0.0.11) is behind the latest release on PyPI (0.0.12): `pip install su` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/su/commit/48ed58db96d76a58e39f88500bcb39fc439cc6b2"><code>48ed58db96d76a58e39f88500bcb39fc439cc6b2</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/su/commit/4dbf9ad9dee908aceb0fc7e3db741acdf611c43f"><code>4dbf9ad9dee908aceb0fc7e3db741acdf611c43f</code></a> |
 | Branch | <code>main</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -26,15 +28,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>thorwhalen/su</code> |
-| Run | <a href="https://github.com/thorwhalen/su/actions/runs/45072350563">45072350563</a> |
+| Run | <a href="https://github.com/thorwhalen/su/actions/runs/51518444052">51518444052</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>48ed58db96d76a58e39f88500bcb39fc439cc6b2</code> (in the history of the built commit) |
+| Event commit | <code>4dbf9ad9dee908aceb0fc7e3db741acdf611c43f</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.23 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -53,14 +55,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/su/0.0.11/">0.0.11</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/su/0.0.12/">0.0.12</a>, newer than the documented version (0.0.11).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/su && cd su
-git checkout 48ed58db96d76a58e39f88500bcb39fc439cc6b2
-pip install "epythet==0.2.23"
+git checkout 4dbf9ad9dee908aceb0fc7e3db741acdf611c43f
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

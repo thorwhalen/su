@@ -49,7 +49,7 @@ metadata write itself uses `mutagen` and needs no ffmpeg.
 
 The set of audio formats [`embed_image()`](#su.cover_art.embed_image) can embed images into.
 
-### su.cover_art.embed_image(audio, image, , output=None, output_format=None, overwrite=False, output_dir=None, description='Cover')
+### su.cover_art.embed_image(audio, image, `*`, output=None, output_format=None, overwrite=False, output_dir=None, description='Cover')
 
 Create an audio file with an embedded cover image.
 
