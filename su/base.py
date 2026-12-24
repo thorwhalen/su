@@ -383,7 +383,8 @@ def transcribe(
 
     Args:
         audio_src: Any source accepted by :func:`su.casting.to_audio_segment`,
-            an iterator of ``bytes`` chunks, or a ``{'type': 'microphone', 'timeout': N}`` dict for live capture.
+            an iterator of ``bytes`` chunks, or a
+            ``{'type': 'microphone', 'timeout': N}`` dict for live capture.
         engine: Recognition engine ('google', 'sphinx', 'wit', 'azure', 'houndify').
         debug: Print debug information and re-raise unexpected errors if True.
 
