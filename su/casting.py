@@ -58,6 +58,7 @@ Example:
 
 import io
 import os
+import re
 from pathlib import Path
 
 import numpy as np
@@ -508,7 +509,8 @@ def to_text(text_src) -> str:
     Args:
         text_src: One of:
             - ``str``: direct text, or a file path if it looks like an absolute
-              path (starts with the OS path separator or a Windows drive prefix).
+              path (starts with the OS path separator, or with a Windows drive
+              letter, a colon and a slash or backslash).
             - :class:`~pathlib.Path`: path to a UTF-8 text file.
             - file-like: an object with ``.read()`` (text or binary).
             - iterable of ``str``/``bytes`` chunks.
@@ -528,10 +530,12 @@ def to_text(text_src) -> str:
         'streamed text'
         >>> to_text(iter(["a", "b", "c"]))
         'abc'
+        >>> to_text("A: yes")
+        'A: yes'
     """
     if isinstance(text_src, str):
-        looks_like_path = text_src.startswith(os.path.sep) or (
-            len(text_src) > 1 and text_src[1] == ":"
+        looks_like_path = text_src.startswith(os.path.sep) or re.match(
+            r"[A-Za-z]:[\\/]", text_src
         )
         if looks_like_path:
             try:

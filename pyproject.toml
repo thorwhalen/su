@@ -49,10 +49,9 @@ speech = [
     "pyaudio>=0.2.11",
 ]
 # Audio analysis / ML feature extraction (MFCC, spectral features, beat tracking).
-# librosa is heavy (numba/llvmlite/scipy); soundfile gives robust float waveform I/O.
+# librosa is heavy (numba/llvmlite/scipy), and brings soundfile.
 ml = [
     "librosa>=0.10.0",
-    "soundfile>=0.12.0",
 ]
 # Word-timestamped transcription, also of speech under music (su.words):
 # Demucs separation, faster-whisper recognition, torchaudio MMS_FA alignment.
@@ -70,7 +69,6 @@ full = [
     "pyttsx3>=2.90",
     "pyaudio>=0.2.11",
     "librosa>=0.10.0",
-    "soundfile>=0.12.0",
 ]
 dev = [
     "pytest>=7.0",
