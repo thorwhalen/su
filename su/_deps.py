@@ -7,7 +7,7 @@ places heavier or more fragile capabilities behind extras:
 - ``su[speech]`` — speech recognition + text-to-speech
   (``SpeechRecognition``, ``pyttsx3``, ``pyaudio``).
 - ``su[ml]`` — audio analysis / ML feature extraction
-  (``librosa``, ``soundfile``).
+  (``librosa``).
 
 Modules that use an optional dependency import it *lazily* through
 :func:`require` so that ``import su`` never hard-fails and each feature reports a
@@ -29,7 +29,6 @@ _MODULE_TO_EXTRA: dict[str, tuple[str, str]] = {
     "pyttsx3": ("speech", "pyttsx3"),
     "pyaudio": ("speech", "pyaudio"),
     "librosa": ("ml", "librosa"),
-    "soundfile": ("ml", "soundfile"),
     "faster_whisper": ("transcribe", "faster-whisper"),
     "faster_whisper.vad": ("transcribe", "faster-whisper"),
     "demucs.pretrained": ("transcribe", "demucs"),

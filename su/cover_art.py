@@ -233,31 +233,28 @@ def _embed_mp4(path: Path, img: ImageInfo, description: str) -> None:
     audio.save()
 
 
-def _make_ogg_embedder(opus: bool):
-    """Build an Ogg (Vorbis/Opus) embedder using a base64 picture block."""
+def _embed_ogg(path: Path, img: ImageInfo, description: str) -> None:
+    """Embed cover art into an Ogg file (Vorbis or Opus) as a base64 picture block."""
+    import base64
 
-    def _embed(path: Path, img: ImageInfo, description: str) -> None:
-        import base64
+    from mutagen.flac import Picture
+    from mutagen.oggopus import OggOpus, OggOpusHeaderError
+    from mutagen.oggvorbis import OggVorbis
 
-        from mutagen.flac import Picture
-
-        if opus:
-            from mutagen.oggopus import OggOpus as OggType
-        else:
-            from mutagen.oggvorbis import OggVorbis as OggType
-
-        pic = Picture()
-        pic.type = 3
-        pic.mime = img.mime
-        pic.desc = description
-        pic.data = img.data
-        pic.width, pic.height, pic.depth = img.width, img.height, img.depth
-        encoded = base64.b64encode(pic.write()).decode("ascii")
-        audio = OggType(os.fspath(path))
-        audio["metadata_block_picture"] = [encoded]
-        audio.save()
-
-    return _embed
+    pic = Picture()
+    pic.type = 3
+    pic.mime = img.mime
+    pic.desc = description
+    pic.data = img.data
+    pic.width, pic.height, pic.depth = img.width, img.height, img.depth
+    encoded = base64.b64encode(pic.write()).decode("ascii")
+    # The stream says which one it is: an .ogg file can hold either
+    try:
+        audio = OggOpus(os.fspath(path))
+    except OggOpusHeaderError:
+        audio = OggVorbis(os.fspath(path))
+    audio["metadata_block_picture"] = [encoded]
+    audio.save()
 
 
 # canonical format -> embedder function
@@ -266,8 +263,8 @@ _EMBEDDERS = {
     "aiff": _embed_aiff,
     "flac": _embed_flac,
     "m4a": _embed_mp4,
-    "ogg": _make_ogg_embedder(opus=False),
-    "opus": _make_ogg_embedder(opus=True),
+    "ogg": _embed_ogg,
+    "opus": _embed_ogg,
 }
 
 #: The set of audio formats :func:`embed_image` can embed images into.
@@ -435,6 +432,7 @@ def embed_image(
             f"{sorted(EMBEDDABLE_FORMATS)}. Pass output_format to pick one."
         )
 
+    img = _resolve_image(image)  # before any file is written
     out_path = _decide_output_path(input_path, fmt, output, overwrite, output_dir)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -449,6 +447,5 @@ def embed_image(
         # Different format or object input: (re-)encode to the target format.
         export_audio(audio, out_path, format=_PYDUB_EXPORT_FORMAT.get(fmt, fmt))
 
-    img = _resolve_image(image)
     _EMBEDDERS[fmt](out_path, img, description)
     return out_path

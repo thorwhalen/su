@@ -24,6 +24,14 @@ from su._deps import require
 from su.casting import to_wav_source, to_waveform, to_text, export_audio
 
 
+def _recognize_audio(recognizer, audio, engine: str) -> str | None:
+    """Run recorded audio through the ``engine`` of the recognizer."""
+    if engine == "sphinx":
+        return recognizer.recognize_sphinx(audio)
+    # Extend here for other engines as needed.
+    return recognizer.recognize_google(audio)
+
+
 class SpeechRecognizer:
     """Easy-to-use speech recognition interface (needs the ``speech`` extra)."""
 
@@ -51,12 +59,7 @@ class SpeechRecognizer:
 
     def _recognize(self, audio) -> str | None:
         """Run recognized-audio through the configured engine."""
-        if self.engine == "google":
-            return self.recognizer.recognize_google(audio)
-        elif self.engine == "sphinx":
-            return self.recognizer.recognize_sphinx(audio)
-        # Extend here for other engines as needed.
-        return self.recognizer.recognize_google(audio)
+        return _recognize_audio(self.recognizer, audio, self.engine)
 
     def listen_and_recognize(self, timeout: int = 5) -> str | None:
         """Listen to the microphone and return recognized text.
@@ -380,7 +383,8 @@ def transcribe(
 
     Args:
         audio_src: Any source accepted by :func:`su.casting.to_audio_segment`,
-            or a ``{'type': 'microphone', 'timeout': N}`` dict for live capture.
+            an iterator of ``bytes`` chunks, or a
+            ``{'type': 'microphone', 'timeout': N}`` dict for live capture.
         engine: Recognition engine ('google', 'sphinx', 'wit', 'azure', 'houndify').
         debug: Print debug information and re-raise unexpected errors if True.
 
@@ -401,16 +405,13 @@ def transcribe(
     try:
         if debug:
             print(f"Transcribing with engine={engine}, source type={type(audio_src)}")
+        if isinstance(audio_src, Iterator) and not hasattr(audio_src, "read"):
+            audio_src = b"".join(audio_src)  # chunks of the bytes of a file
         wav_source = to_wav_source(audio_src)  # strict: WAV file-like
         recognizer = sr.Recognizer()
         with sr.AudioFile(wav_source) as source:
             audio = recognizer.record(source)
-        if engine == "google":
-            result = recognizer.recognize_google(audio)
-        elif engine == "sphinx":
-            result = recognizer.recognize_sphinx(audio)
-        else:
-            result = recognizer.recognize_google(audio)
+        result = _recognize_audio(recognizer, audio, engine)
         if debug:
             print(f"Recognition result: {result!r}")
         return result

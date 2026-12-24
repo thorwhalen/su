@@ -337,7 +337,7 @@ su.AudioProcessor.convert_format("input.mp3", "output.wav")
 **Extras** (opt in):
 
 - **`su[speech]`** → `SpeechRecognition`, `pyttsx3`, `pyaudio` — recognition + TTS
-- **`su[ml]`** → `librosa`, `soundfile` — feature extraction / analysis
+- **`su[ml]`** → `librosa` — feature extraction / analysis
 
 ## System Requirements
 
@@ -447,7 +447,7 @@ profiles["whisper"]("This is a secret message.")
 
 # Save different voice outputs
 for name, voice_func in profiles.items():
-    voice_func(f"This is the {name} voice.", save_to=f"{name}_sample.wav")
+    voice_func(f"This is the {name} voice.", egress=f"{name}_sample.wav")
 ```
 
 ### Flexible Audio Sources
