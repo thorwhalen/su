@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-24T05:33:44Z",
+  "built_at": "2026-12-29T20:47:32Z",
   "package": {
     "name": "su",
-    "version": "0.0.11",
+    "version": "0.0.12",
     "display_name": "su",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "4dbf9ad9dee908aceb0fc7e3db741acdf611c43f",
-    "short_commit": "4dbf9ad",
+    "commit": "ce051deff814502cf4cd7f99ffe8959cb98e5510",
+    "short_commit": "ce051de",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/su",
-    "commit_url": "https://github.com/thorwhalen/su/commit/4dbf9ad9dee908aceb0fc7e3db741acdf611c43f",
+    "commit_url": "https://github.com/thorwhalen/su/commit/ce051deff814502cf4cd7f99ffe8959cb98e5510",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/su",
-    "sha": "4dbf9ad9dee908aceb0fc7e3db741acdf611c43f",
+    "sha": "ce051deff814502cf4cd7f99ffe8959cb98e5510",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "51518444052",
-    "run_url": "https://github.com/thorwhalen/su/actions/runs/51518444052",
+    "run_id": "52610294222",
+    "run_url": "https://github.com/thorwhalen/su/actions/runs/52610294222",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.32",
+    "epythet": "0.2.36",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -61,15 +61,13 @@
   "pypi": {
     "checked": true,
     "latest": "0.0.12",
-    "relation": "behind",
+    "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/su && cd su\ngit checkout 4dbf9ad9dee908aceb0fc7e3db741acdf611c43f\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/su && cd su\ngit checkout ce051deff814502cf4cd7f99ffe8959cb98e5510\npip install \"epythet==0.2.36\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": false,
-    "notes": [
-      "The documented version (0.0.11) is behind the latest release on PyPI (0.0.12): `pip install su` gives newer code than these docs describe."
-    ]
+    "aligned": true,
+    "notes": []
   }
 }
