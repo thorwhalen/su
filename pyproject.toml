@@ -52,7 +52,7 @@ speech = [
 # librosa is heavy (numba/llvmlite/scipy), and brings soundfile.
 ml = [
     "librosa>=0.10.0",
-    # 0.63.0b1 alone has no numpy cap: uv takes it, broken, with numpy 2.6.
+    # 0.63.0b1 has no numpy cap, unlike the releases around it: uv takes it, broken, with numpy 2.6.
     "numba!=0.63.0b1",
 ]
 # Word-timestamped transcription, also of speech under music (su.words):
@@ -71,7 +71,7 @@ full = [
     "pyttsx3>=2.90",
     "pyaudio>=0.2.11",
     "librosa>=0.10.0",
-    # 0.63.0b1 alone has no numpy cap: uv takes it, broken, with numpy 2.6.
+    # 0.63.0b1 has no numpy cap, unlike the releases around it: uv takes it, broken, with numpy 2.6.
     "numba!=0.63.0b1",
 ]
 dev = [
